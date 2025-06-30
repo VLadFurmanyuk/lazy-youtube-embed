@@ -49,7 +49,9 @@ function arti_lazy_youtube_shortcode($atts) {
         'thumb_id'      => '',
         'fetchpriority' => '',
         'loading'       => 'eager', 
-        'no_lazy'       => '',      
+        'no_lazy'       => '',
+        'width'         => '',
+        'height'        => '',      
     ], $atts, 'lazy_youtube');
 
     if (empty($atts['video_id'])) {
@@ -99,6 +101,15 @@ function arti_lazy_youtube_shortcode($atts) {
         $img_attributes['data-no-lazy'] = '1';
     }
     
+    // Add width and height attributes if specified
+    if (!empty($atts['width']) && is_numeric($atts['width'])) {
+        $img_attributes['width'] = intval($atts['width']);
+    }
+    
+    if (!empty($atts['height']) && is_numeric($atts['height'])) {
+        $img_attributes['height'] = intval($atts['height']);
+    }
+    
     // Build image HTML properly
     $img_html = '<img';
     foreach ($img_attributes as $attr => $value) {
@@ -117,7 +128,9 @@ function arti_lazy_youtube_shortcode($atts) {
             'alt'           => true,
             'loading'       => true,
             'fetchpriority' => true,
-            'data-no-lazy'  => true
+            'data-no-lazy'  => true,
+            'width'         => true,
+            'height'        => true
         )
     ));
     
